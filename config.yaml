@@ -1,0 +1,68 @@
+# RAG Agent Configuration
+# Model Configuration
+model:
+  # Provider: "openai", "gpt_oss", or "groq"
+  provider: "groq"
+  
+  # Model settings for OpenAI
+  openai:
+    model_name: "gpt-4o-mini"
+    api_key_env: "OPENAI_API_KEY"
+    temperature: 0.7
+    max_tokens: 1000
+  
+  # Model settings for GPT-OSS (Open Source - Local vLLM)
+  gpt_oss:
+    # Model options: "gpt-oss-20b" or "gpt-oss-120b"
+    model_name: "gpt-oss-20b"
+    # API URL for vLLM server (default: localhost:8801)
+    api_url: "http://localhost:8801/v1"
+    # API key (can be any string for local vLLM)
+    api_key: "local-gpt-oss-key"
+    temperature: 0.7
+    max_tokens: 1000
+    # Additional parameters for GPT-OSS
+    extra_params:
+      reasoning_effort: "high"  # "low", "medium", "high"
+  
+  # Model settings for Groq (Fast Inference)
+  groq:
+    # Model options: "gpt-oss-20b", "llama-3.1-70b-versatile", etc.
+    model_name: "openai/gpt-oss-20b"
+    # model_name: "llama-3.3-70b-versatile"
+    api_key_env: "GROQ_API_KEY"
+    temperature: 0.7
+    max_tokens: 1000
+    # Groq API endpoint
+    api_url: "https://api.groq.com/openai/v1"
+  
+
+# Vector Store Configuration
+vectorstore:
+  type: "chroma"
+  persist_directory: "./chroma_db"
+
+# Text Splitting Configuration
+text_splitter:
+  chunk_size: 1000
+  chunk_overlap: 200
+
+# Embeddings Configuration
+embeddings:
+  # Provider: "openai", "gpt_oss", or "groq"
+  provider: "chromadb"
+  openai:
+    model_name: "text-embedding-ada-002"
+    api_key_env: "OPENAI_API_KEY"
+  gpt_oss:
+    # For GPT-OSS embeddings, we can use the same model server
+    model_name: "gpt-oss-20b"  # or "gpt-oss-120b"
+    api_url: "http://localhost:8801/v1"
+    api_key: "local-gpt-oss-key"
+    # GPT-OSS models can generate embeddings by using the model's hidden states
+    # This requires a custom embedding implementation
+  groq:
+    # Groq embeddings (using OpenAI-compatible API)
+    model_name: "text-embedding-ada-002"  # Groq supports OpenAI embeddings
+    api_key_env: "GROQ_API_KEY"
+    api_url: "https://api.groq.com/openai/v1"

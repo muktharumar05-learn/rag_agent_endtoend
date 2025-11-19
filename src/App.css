@@ -1,0 +1,824 @@
+.app-container {
+  display: flex;
+  height: calc(100vh - 80px);
+  width: 100vw;
+  min-width: 960px;
+  background: #eeeffa;
+  margin: 0;
+  padding: 24px;
+  overflow: hidden;
+  gap: 24px;
+}
+
+.file-upload-section {
+  width: 30%;
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  padding: 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 12px;
+  position: relative;
+}
+
+.chat-section {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  height: 100%;
+  border-radius: 15px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Chat section takes 50% width when PDFHighlighter is active */
+.chat-section.pdf-highlighter-active {
+  width: 50%;
+}
+
+/* PDF Highlighter takes half width when active */
+.file-upload-section.pdf-highlighter-active {
+  width: 50%;
+  padding: 0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-radius: 4px;
+  border: 1px solid #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+/* Dark scrollbar for dark sections */
+.pdf-highlighter-content::-webkit-scrollbar-track {
+  background: #f8f9fa;
+}
+
+.pdf-highlighter-content::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border: 1px solid #f8f9fa;
+}
+
+.pdf-highlighter-content::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+/* Chat messages scrollbar */
+.chat-messages::-webkit-scrollbar-track {
+  background: #f8f9fa;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border: 1px solid #f8f9fa;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+/* File list scrollbar */
+.file-list::-webkit-scrollbar-track {
+  background: #f8f9fa;
+}
+
+.file-list::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border: 1px solid #f8f9fa;
+}
+
+.file-list::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+/* Firefox scrollbar styles */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c0c0c0 #f0f0f0;
+}
+
+.pdf-highlighter-content {
+  scrollbar-color: #d0d0d0 #f8f9fa;
+}
+
+.chat-messages {
+  scrollbar-color: #d0d0d0 #f8f9fa;
+}
+
+.file-list {
+  scrollbar-color: #d0d0d0 #f8f9fa;
+}
+
+.upload-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.upload-button {
+  width: auto;
+  background: #FFFFFF;
+  border: 1px solid #333333;
+  color: #000000;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-button:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(45deg, #c7c3c3, #979492) !important;
+  color: white !important;
+}
+
+.upload-button:disabled {
+  color: #333333 !important;
+}
+
+.file-list {
+  margin-top: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.file-list:has(.empty-file-state) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.file-item {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.file-item:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.file-item.selected {
+  background: #dcdbdb;
+  border-color: #f3eded;
+}
+
+.file-name {
+  font-weight: 500;
+  color: #000000;
+  margin-bottom: 4px;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+}
+
+.file-size {
+  font-size: 14px;
+  color: #4b4a4a;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.empty-file-state {
+  color: #AAAAAA;
+  font-size: 16px;
+  text-align: center;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 24px;
+  font-size: 16px;
+  overflow-y: auto;
+  background: #FFFFFF;
+}
+
+.chat-input-container {
+  padding: 24px;
+  background: #FFFFFF;
+  border-top: 1px solid #FFFFFF;
+}
+
+.input-with-button {
+  width: 100%;
+}
+
+.textarea-container {
+  position: relative;
+  width: 100%;
+  background: #FFFFFF;
+}
+
+.message-input {
+  width: 100%;
+  min-height: 60px;
+  border: 1px solid #444444;
+  border-radius: 20px;
+  padding: 8px 50px 8px 16px;
+  font-size: 16px;
+  background: #FFFFFF;
+  color: #000000;
+  resize: none;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.message-input:hover {
+  background: #FFFFFF !important;
+  border-color: #333333 !important;
+  color: #000000 !important;
+}
+
+.message-input:focus {
+  background: #FFFFFF;
+  border-color: #333333;
+  color: #000;
+  outline: none;
+}
+
+.message-input::placeholder {
+  color: #dbdbdb !important;
+}
+
+.message-input::-webkit-input-placeholder {
+  color: #dbdbdb !important;
+}
+
+.message-input::-moz-placeholder {
+  color: #dbdbdb !important;
+}
+
+.message-input:-ms-input-placeholder {
+  color: #dbdbdb !important;
+}
+
+.send-button-inline {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  height: 32px;
+  width: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: #9fadff;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  padding: 0;
+  box-shadow: none;
+  z-index: 10;
+}
+
+.send-button-inline:hover:not(:disabled) {
+  background: #D7354A;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(228, 64, 95, 0.3);
+}
+
+.send-button-inline:disabled {
+  background: #c7c3c3;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.send-button-inline .anticon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.empty-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #AAAAAA;
+  font-size: 18px;
+}
+
+.empty-chat-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Dropdown menu styling */
+.ant-dropdown-menu {
+  background-color: #eeeffa !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ant-dropdown-menu-item {
+  color: #333333 !important;
+}
+
+.ant-dropdown-menu-item:hover {
+  background-color: #e4ebf9 !important;
+  color: #333333 !important;
+}
+
+.ant-dropdown-menu-item-danger {
+  color: #333333 !important;
+}
+
+.ant-dropdown-menu-item-danger:hover {
+  background-color: #e4ebf9 !important;
+  color: #333333 !important;
+}
+
+/* Modal styling */
+.ant-modal-content {
+  background-color: #ffffff !important;
+  border-radius: 12px !important;
+}
+
+.ant-modal-header {
+  background-color: #ffffff !important;
+  border-bottom: none !important;
+}
+
+.ant-modal-title {
+  color: #333333 !important;
+}
+
+.ant-modal-body {
+  background-color: #ffffff !important;
+  color: #333333 !important;
+}
+
+.ant-modal-footer {
+  background-color: #ffffff !important;
+  border-top: none !important;
+}
+
+/* Modal button styling */
+.ant-modal-footer .ant-btn {
+  color: #0c57d0 !important;
+  border-color: #0c57d0 !important;
+  background-color: transparent !important;
+}
+
+.ant-modal-footer .ant-btn:hover {
+  background-color: #e4ebf9 !important;
+  color: #0c57d0 !important;
+  border-color: #0c57d0 !important;
+}
+
+.ant-modal-footer .ant-btn-primary {
+  background-color: #0c57d0 !important;
+  border-color: #0c57d0 !important;
+  color: #ffffff !important;
+}
+
+.ant-modal-footer .ant-btn-primary:hover {
+  background-color: #0a4bb8 !important;
+  border-color: #0a4bb8 !important;
+  color: #ffffff !important;
+}
+
+/* Checkbox styling for file selection */
+.file-item .ant-checkbox-wrapper {
+  margin-right: 8px;
+}
+
+.file-item .ant-checkbox-inner {
+  background-color: #ffffff;
+  border-color: #dbdbdb;
+  border-radius: 4px;
+}
+
+.file-item .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #333333;
+  border-color: #333333;
+}
+
+.file-item .ant-checkbox:hover .ant-checkbox-inner {
+  border-color: #E4405F;
+}
+
+.file-item .ant-checkbox-checked:hover .ant-checkbox-inner {
+  background-color: #555555;
+  border-color: #555555;
+}
+
+/* Select All checkbox styling */
+.ant-checkbox-wrapper {
+  color: #333333 !important;
+}
+
+.ant-checkbox-inner {
+  background-color: #FFFFFF !important;
+  border-color: #333333 !important;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #333333 !important;
+  border-color: #333333 !important;
+}
+
+.ant-checkbox:hover .ant-checkbox-inner {
+  border-color: #333333 !important;
+}
+
+.ant-checkbox-checked:hover .ant-checkbox-inner {
+  background-color: #555555 !important;
+  border-color: #555555 !important;
+}
+
+/* PDF Highlighter Styles */
+.pdf-highlighter-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.pdf-viewer-container {
+  flex: 1;
+  height: 100%;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 16px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+.pdf-viewer-container iframe {
+  flex: 1;
+  min-height: 500px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* React PDF Highlighter Styles */
+.pdf-viewer-container .react-pdf-highlighter {
+  height: 100%;
+  min-height: 500px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.pdf-viewer-container .react-pdf-highlighter .pdf-viewer {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.pdf-viewer-container .react-pdf-highlighter .pdf-viewer canvas {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: auto;
+}
+
+.pdf-viewer-container .react-pdf-highlighter .pdf-viewer .page {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.pdf-viewer-container .react-pdf-highlighter .pdf-viewer .page canvas {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Additional PDF viewer constraints */
+.pdf-viewer-container .react-pdf-highlighter .pdf-viewer {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.pdf-viewer-container .react-pdf-highlighter .pdf-viewer .page {
+  margin: 0 auto;
+  display: block;
+}
+
+/* Ensure PDF content doesn't exceed container */
+.pdf-viewer-container * {
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* PDF.js specific overrides to prevent overflow */
+.pdf-viewer-container .pdfViewer {
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.pdf-viewer-container .pdfViewer .page {
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+.pdf-viewer-container .pdfViewer .page .canvasWrapper {
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+.pdf-viewer-container .pdfViewer .page .canvasWrapper canvas {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.pdf-highlighter-header {
+  padding: 16px 0px 16px  ;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFFFFF;
+}
+
+.pdf-highlighter-content {
+  flex: 1;
+  padding: 24px 0 16px 8px;
+  overflow-y: auto;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #333333;
+  background: #FFFFFF;
+}
+
+.pdf-highlighter-footer {
+  padding: 12px 24px;
+  border-top: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.highlighted-text {
+  background-color: #FFEB3B;
+  padding: 2px 4px;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* PDF Search Plugin Highlight Styles */
+.rpv-search__highlight {
+  background-color: #FFEB3B !important;
+  opacity: 0.3 !important;
+  border-radius: 2px !important;
+  color: #000 !important;
+  text-shadow: none !important;
+}
+
+.rpv-search__highlight--current {
+  background-color: #FF9800 !important;
+  opacity: 0.4 !important;
+  color: #000 !important;
+  text-shadow: none !important;
+}
+
+/* Ensure search highlights are visible */
+[data-testid="search__highlight"] {
+  background-color: #FFEB3B !important;
+  opacity: 0.3 !important;
+  color: #000 !important;
+  text-shadow: none !important;
+}
+
+/* Additional highlight styles for better text visibility */
+.rpv-search__highlight * {
+  color: #000 !important;
+  text-shadow: none !important;
+}
+
+/* Make sure text is visible over highlights */
+.rpv-search__highlight::before,
+.rpv-search__highlight::after {
+  display: none !important;
+}
+
+/* Ensure text remains readable with highlights */
+.rpv-search__highlight {
+  mix-blend-mode: normal !important;
+  background-blend-mode: normal !important;
+}
+
+/* Override any text hiding styles */
+.rpv-search__highlight span,
+.rpv-search__highlight div,
+.rpv-search__highlight p {
+  color: #000 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+
+/* PDF Highlighter Button Styles */
+.pdf-back-button {
+  color: #333333;
+  font-size: 16px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.pdf-header-icon {
+  color: #E4405F;
+  font-size: 20px;
+}
+
+.pdf-header-content {
+  flex: 1;
+}
+
+.pdf-title {
+  margin: 0 !important;
+  color: #262626 !important;
+  font-size: 14px !important;
+}
+
+.pdf-fallback-text {
+  font-size: 12px;
+  color: #ff9800;
+  margin-left: 8px;
+  font-weight: normal;
+}
+
+.pdf-subtitle {
+  font-size: 12px;
+}
+
+.pdf-content-text {
+  white-space: pre-wrap;
+  font-family: Georgia, serif;
+  line-height: 1.8;
+}
+
+.pdf-no-content {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+}
+
+.pdf-footer-text {
+  font-size: 12px;
+}
+
+.pdf-loading-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.pdf-loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.citation-clickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.citation-clickable:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Tooltip styling */
+.ant-tooltip {
+  z-index: 9999 !important;
+}
+
+.ant-tooltip-inner {
+  background-color: #ffffff !important;
+  color: #333333 !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  max-width: 500px !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.ant-tooltip-arrow::before {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+}
+
+.pdf-highlighter-container .ant-input-search {
+  border-radius: 6px;
+}
+
+.pdf-highlighter-container .ant-input-search .ant-input {
+  border-radius: 6px 0 0 6px;
+}
+
+.pdf-highlighter-container .ant-input-search .ant-input-search-button {
+  border-radius: 0 6px 6px 0;
+}
+
+.highlighted-text {
+  background-color: #FFEB3B;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: bold;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.highlighted-text:hover {
+  background-color: #FFC107;
+  transform: scale(1.02);
+}
+
+.pdf-highlighter-container .ant-btn-sm {
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.pdf-highlighter-container .ant-btn-sm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Chat Interface Table Styling */
+.chat-messages .ant-table {
+  background-color: #F5F5F5 !important;
+  color: #000000 !important;
+  border: none !important;
+}
+
+.chat-messages .ant-table-thead > tr > th {
+  background-color: #F5F5F5 !important;
+  color: #000000 !important;
+  border: none !important;
+  border-bottom: 0.5px dotted #333333 !important;
+  border-image: repeating-linear-gradient(
+    to right,
+    #333333 0px,
+    #333333 8px,
+    transparent 8px,
+    transparent 16px
+  ) 1 !important;
+  font-weight: 600 !important;
+}
+
+.chat-messages .ant-table-tbody > tr > td {
+  background-color: #F5F5F5 !important;
+  color: #000000 !important;
+  border: none !important;
+}
+
+.chat-messages .ant-table-tbody > tr:hover > td {
+  background-color: #E8E8E8 !important;
+  color: #000000 !important;
+}
+
+.chat-messages .ant-table-content {
+  background-color: #F5F5F5 !important;
+  border: none !important;
+}
+
+.chat-messages .ant-table-container {
+  border: none !important;
+}
